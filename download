@@ -1,0 +1,37 @@
+# Dependencies
+node_modules/
+
+# Next.js build output
+.next/
+out/
+
+# Logs
+*.log
+npm-debug.log*
+
+# Debug / analysis artifacts (local only)
+curl_output.html
+analyze_drive*.js
+
+# TypeScript build info
+tsconfig.tsbuildinfo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# NOTE: .env.local intentionally ALLOWED per owner request (contains Drive folder ID).
+# Do NOT add .env*.local here.
+
+# Local-only AI secret (OpenRouter key for face-verify). Never commit.
+.openrouter-key
+
+# Runtime-added Drive folders (written by the unlisted upload page)
+data/
+
+# Fast face-search artifacts (local only — embeddings, ONNX models, thumbs, debug crops)
+public/face-thumbs/
+public/debug/
+data/face-index/
+data/face-models/
+data/face-debug/

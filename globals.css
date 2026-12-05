@@ -1,0 +1,626 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ==========================================================================
+   Gurukul design system — mirrored from gurukul.org (events page).
+   Brand faces are served from the Gurukul theme, same as the main site.
+   ========================================================================== */
+
+@font-face {
+  font-family: BentonSans;
+  src: url("/brand-fonts/BentonSans-Regular.woff2") format("woff2"),
+       url("/brand-fonts/BentonSans-Regular.woff") format("woff");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: zapf-humanist-bt;
+  src: url("/brand-fonts/zapf-humanist-601-bt.woff2") format("woff2"),
+       url("/brand-fonts/zapf-humanist-601-bt.woff") format("woff");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@layer base {
+  :root {
+    /* Exact gurukul.org tokens */
+    --color-primary: #cc0000;
+    --color-primary-dark: #a00000;
+    --color-primary-deep: #91191c;
+    --color-default: #212529;
+    --color-text: #333333;
+    --color-light: #fcfcfd;
+    --color-secondary: #eff2f6;
+    --color-line: #d5d5d5;
+    --color-border: #dddddd;
+    --color-muted: #6c757d;
+    --color-field: #f9f9f9;
+    --color-footer: rgba(0, 0, 0, 0.9);
+
+    --font-body: BentonSans, system-ui, -apple-system, "Segoe UI", Roboto,
+      "Helvetica Neue", Arial, "Noto Sans", "Liberation Sans", sans-serif;
+    --font-title: "zapf-humanist-bt", "Optima", "Palatino Linotype", Candara, sans-serif;
+
+    /* Legacy aliases so older components keep rendering on-brand */
+    --saffron: #cc0000;
+    --saffron-dark: #a00000;
+    --navy: #212529;
+    --ink: #333333;
+    --muted: #6c757d;
+    --hairline: #dddddd;
+    --canvas: #ffffff;
+  }
+
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: #ffffff;
+    color: var(--color-text);
+    font-family: var(--font-body);
+    font-size: 18px;
+    line-height: 1.75;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-title);
+    font-weight: 500;
+    color: #000000;
+    letter-spacing: normal;
+  }
+
+  p { color: var(--color-text); }
+
+  a { color: inherit; text-decoration: none; }
+
+  ::selection {
+    background-color: var(--color-primary);
+    color: #ffffff;
+  }
+}
+
+@layer components {
+  /* ---------- Layout ---------- */
+  .gk-container {
+    width: 100%;
+    max-width: 1140px;
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+
+  /* ---------- Type scale (gurukul.org .h1-common … .h4-common) ---------- */
+  .h1-common { font-family: var(--font-title); font-size: 55px; line-height: 65px; font-weight: 500; color: #000; }
+  .h2-common { font-family: var(--font-title); font-size: 42px; line-height: 52px; font-weight: 500; color: #000; }
+  .h3-common { font-family: var(--font-title); font-size: 33px; line-height: 40px; font-weight: 500; color: #000; }
+  .h4-common { font-family: var(--font-title); font-size: 28px; line-height: 36px; font-weight: 500; color: #000; }
+
+  @media (max-width: 767px) {
+    .h1-common { font-size: 43px; line-height: 51px; }
+    .h2-common { font-size: 32px; line-height: 40px; }
+    .h3-common { font-size: 28px; line-height: 36px; }
+    .h4-common { font-size: 25px; line-height: 30px; }
+  }
+
+  .font-title { font-family: var(--font-title); }
+
+  .section-titel { margin-bottom: 30px; }
+  .section-titel span {
+    display: inline-block;
+    font-size: 15px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--color-primary);
+    margin-bottom: 6px;
+  }
+
+  /* ---------- Buttons (square, flat — gurukul.org .btn-primary) ---------- */
+  .gk-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    font-family: var(--font-title);
+    font-size: 20px;
+    line-height: 30px;
+    padding: 8px 26px;
+    border-radius: 0;
+    border: 2px solid transparent;
+    transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+    cursor: pointer;
+  }
+  .gk-btn-primary {
+    background-color: var(--color-primary);
+    color: #ffffff;
+    border-color: var(--color-primary);
+  }
+  .gk-btn-primary:hover { background-color: #333333; border-color: #333333; color: #fff; }
+
+  .gk-btn-dark {
+    background-color: #333333;
+    color: #ffffff;
+    border-color: #333333;
+  }
+  .gk-btn-dark:hover { background-color: var(--color-primary); border-color: var(--color-primary); }
+
+  .gk-btn-outline {
+    background-color: transparent;
+    color: var(--color-primary);
+    border-color: var(--color-primary);
+  }
+  .gk-btn-outline:hover { background-color: var(--color-primary); color: #fff; }
+
+  .gk-btn-ghost-light {
+    background-color: transparent;
+    color: #ffffff;
+    border-color: #ffffff;
+  }
+  .gk-btn-ghost-light:hover { background-color: #ffffff; color: var(--color-primary); }
+
+  /* ---------- Form controls (gurukul.org .choices__inner) ---------- */
+  .gk-label {
+    display: inline-block;
+    font-size: 18px;
+    line-height: 31.5px;
+    color: var(--color-text);
+  }
+  .gk-field {
+    width: 100%;
+    height: 46.5px;
+    background-color: var(--color-field);
+    border: 1px solid var(--color-border);
+    border-radius: 0;
+    padding: 0 14px;
+    font-size: 14px;
+    color: var(--color-text);
+    font-family: var(--font-body);
+  }
+  .gk-field:focus {
+    outline: none;
+    border-color: var(--color-primary);
+  }
+  select.gk-field {
+    appearance: none;
+    background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='%23333333'%3E%3Cpath d='M8 11L3 6h10z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 12px center;
+    background-size: 14px;
+    padding-right: 34px;
+  }
+
+  /* ---------- Cards ---------- */
+  .gk-card {
+    background: #ffffff;
+    border: 1px solid var(--color-border);
+    border-radius: 10px;
+    overflow: hidden;
+    transition: box-shadow 0.3s ease, transform 0.3s ease;
+  }
+  .gk-card:hover {
+    box-shadow: 0 0 26px rgba(0, 0, 0, 0.12);
+    transform: translateY(-3px);
+  }
+
+  .gk-tag-box {
+    display: inline-block;
+    border: 1px solid #d3d3d3;
+    border-radius: 5px;
+    margin-bottom: 10px;
+    padding: 0 10px;
+  }
+  .gk-tag-box p {
+    line-height: 35px;
+    font-size: 18px;
+    color: #000;
+    font-family: var(--font-body);
+    text-align: left;
+    margin-bottom: 2px;
+  }
+
+  /* ---------- Legacy aliases, re-skinned to the gurukul.org language ---------- */
+  .btn-saffron, .cohere-btn-primary {
+    background: var(--color-primary);
+    color: #fff;
+    border-radius: 0;
+    font-family: var(--font-title);
+    font-size: 20px;
+    font-weight: 400;
+    padding: 8px 26px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 46px;
+    transition: background-color 0.25s ease;
+  }
+  .btn-saffron:hover, .cohere-btn-primary:hover { background: #333; }
+
+  .btn-navy, .cohere-btn-maroon {
+    background: #333;
+    color: #fff;
+    border-radius: 0;
+    font-family: var(--font-title);
+    font-size: 20px;
+    padding: 8px 26px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 46px;
+    transition: background-color 0.25s ease;
+  }
+  .btn-navy:hover, .cohere-btn-maroon:hover { background: var(--color-primary); }
+
+  .btn-outline {
+    background: transparent;
+    color: var(--color-primary);
+    border: 2px solid var(--color-primary);
+    border-radius: 0;
+    font-family: var(--font-title);
+    font-size: 20px;
+    padding: 8px 24px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 46px;
+    transition: background-color 0.25s ease, color 0.25s ease;
+  }
+  .btn-outline:hover { background: var(--color-primary); color: #fff; }
+
+  .inst-card, .glass-card, .cohere-media-card {
+    background: #fff;
+    border: 1px solid var(--color-border);
+    border-radius: 10px;
+    overflow: hidden;
+    transition: box-shadow 0.3s ease, transform 0.3s ease;
+  }
+  .inst-card:hover, .cohere-media-card:hover {
+    box-shadow: 0 0 26px rgba(0, 0, 0, 0.12);
+    transform: translateY(-3px);
+  }
+
+  .eyebrow, .cohere-mono-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--font-body);
+    font-size: 15px;
+    font-weight: 400;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--color-primary);
+  }
+
+  .gold-divider {
+    height: 2px;
+    width: 56px;
+    background: var(--color-primary);
+  }
+
+  .stat-card {
+    background: var(--color-secondary);
+    border: 1px solid var(--color-border);
+    border-radius: 10px;
+    padding: 20px;
+    text-align: center;
+  }
+}
+
+/* ==========================================================================
+   Header — white utility bar + red main bar + floating white logo card
+   ========================================================================== */
+
+.gk-top-header {
+  background: #ffffff;
+  padding: 10px 0;
+}
+.gk-top-header a {
+  color: var(--color-primary);
+  font-size: 15px;
+  line-height: 31.5px;
+}
+.gk-top-header a:hover { color: var(--color-primary-dark); }
+
+.gk-header {
+  background: var(--color-primary);
+  min-height: 68px;
+  padding: 9px 0;
+}
+.gk-header a { color: #ffffff; }
+
+.gk-nav-link {
+  position: relative;
+  font-size: 16px;
+  line-height: 24px;
+  color: #ffffff;
+  padding: 6px 0;
+}
+.gk-nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 100%;
+  bottom: 0;
+  height: 2px;
+  background: #ffffff;
+  transition: right 0.3s ease;
+}
+.gk-nav-link:hover::after,
+.gk-nav-link.is-active::after { right: 0; }
+
+/* White logo card that overhangs the red bar (gurukul.org .header-logo) */
+.gk-logo-card {
+  background: #ffffff;
+  border-radius: 0 0 15px 15px;
+  box-shadow: 0 0 26px rgba(0, 0, 0, 0.25);
+  padding: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.gk-phone-fab {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 60;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--color-primary);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+  transition: background-color 0.25s ease;
+}
+.gk-phone-fab:hover { background: #333; }
+
+/* ==========================================================================
+   Footer
+   ========================================================================== */
+
+.gk-footer {
+  background: var(--color-footer);
+  color: #ffffff;
+  padding: 70px 0 0;
+}
+.gk-footer h2, .gk-footer h3, .gk-footer h4 { color: #ffffff; }
+.gk-footer p { color: rgba(255, 255, 255, 0.8); }
+.gk-footer a { color: rgba(255, 255, 255, 0.85); transition: color 0.2s ease; }
+.gk-footer a:hover { color: #ffffff; }
+.gk-footer .copy-right { padding: 10px 0; color: #ffffff; }
+
+.gk-footer-social a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  transition: background-color 0.25s ease, border-color 0.25s ease;
+}
+.gk-footer-social a:hover {
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+}
+
+/* ==========================================================================
+   Events timeline — copied from gurukul.org/events (.blog-group.events-timeline)
+   ========================================================================== */
+
+.blog-group {
+  display: grid;
+  grid-template-columns: repeat(2, 50%);
+}
+
+.events-timeline .blog-section { position: relative; }
+
+.events-timeline .blog-section::before {
+  position: absolute;
+  content: "";
+  width: 20px;
+  height: 20px;
+  margin-top: 16px;
+  border-radius: 50%;
+  outline-offset: 4px;
+  background-color: var(--color-primary);
+  transition: 0.4s;
+  cursor: pointer;
+}
+
+.events-timeline .blog-section .line {
+  width: 30px;
+  height: 1px;
+  background-color: var(--color-primary);
+  display: block;
+  position: absolute;
+  top: 75px;
+}
+
+/* odd items — left column, carries the centre rule */
+.events-timeline .blog-section:nth-child(2n + 1) {
+  border-right: 2px solid var(--color-line);
+}
+.events-timeline .blog-section:nth-child(2n + 1)::before { right: 15px; }
+.events-timeline .blog-section:nth-child(2n + 1):hover { background: rgba(204, 0, 0, 0.063); }
+.events-timeline .blog-section:nth-child(2n + 1):hover::before { right: 20px; transition: 0.2s; }
+.events-timeline .blog-section:nth-child(2n + 1) > .line { right: 0; }
+.events-timeline .blog-section:nth-child(2n + 1) > .img-section > .date { text-align: right; }
+.events-timeline .blog-section:nth-child(2n + 1) .description-section {
+  margin-left: auto;
+  text-align: right;
+}
+.events-timeline .blog-section:nth-child(2n + 1) .description-section > .heading { text-align: right; }
+.events-timeline .blog-section:nth-child(2n + 1) .gk-tag-box { margin-left: auto; }
+
+/* even items — right column, dropped 150px so entries interleave */
+.events-timeline .blog-section:nth-child(2n) { margin-top: 150px; }
+.events-timeline .blog-section:nth-child(2n)::before { left: 15px; }
+.events-timeline .blog-section:nth-child(2n):hover { background: rgba(204, 0, 0, 0.063); }
+.events-timeline .blog-section:nth-child(2n):hover::before { left: 20px; transition: 0.2s; }
+.events-timeline .blog-section:nth-child(2n) > .line { left: 0; }
+.events-timeline .blog-section:nth-child(2n) > .img-section { text-align: start; }
+
+.blog-section {
+  display: block;
+  padding: 50px 0 0;
+}
+.blog-section > .img-section {
+  padding: 10px 70px;
+  position: relative;
+  text-align: end;
+  border-radius: 10px;
+}
+.blog-section > .img-section > .date {
+  font-size: 35px;
+  line-height: 1.2;
+  margin: 0 0 20px;
+  font-family: var(--font-title);
+  color: var(--color-text);
+}
+.blog-section > .img-section img {
+  max-width: 100%;
+  width: 100%;
+  border-radius: 10px;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+}
+.blog-section .description-group { padding: 10px 70px; }
+.blog-section .description-section {
+  width: 100%;
+  max-width: 100%;
+  text-align: left;
+}
+.blog-section .description-section > .heading {
+  font-size: 33px;
+  line-height: 38px;
+  margin: 0 0 1px;
+  font-family: var(--font-title);
+  text-align: left;
+  color: #000;
+}
+.blog-section .description-section > .posted-by {
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--color-muted);
+}
+.blog-section .description-section > .title {
+  font-size: 16px;
+  line-height: 31.5px;
+  margin: 0 0 10px;
+  color: var(--color-default);
+  text-align: justify;
+}
+.blog-section .description-section > .read-more {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 20px;
+  color: var(--color-primary);
+  font-weight: 500;
+  font-size: 16px;
+}
+.blog-section .description-section > .read-more:hover { text-decoration: underline; }
+
+@media screen and (max-width: 1024px) {
+  .blog-section > .img-section { padding: 15px 40px; }
+  .blog-section .description-group { padding: 10px 25px; }
+  .events-timeline .blog-section:nth-child(2n) .description-group { padding: 10px 30px 40px; }
+}
+
+@media screen and (max-width: 768px) {
+  .blog-group { display: block; }
+  .blog-section {
+    padding: 0 0 10px;
+    border-bottom: 1px solid var(--color-line);
+    border-right: 0 !important;
+    position: relative !important;
+    margin-top: 0 !important;
+  }
+  .events-timeline .blog-section::before { display: none; }
+  .events-timeline .blog-section .line { display: none; }
+  .blog-section:last-child { border-bottom: 0; }
+  .blog-section > .img-section {
+    padding: 0;
+    border: 0;
+    text-align: start !important;
+  }
+  .blog-section > .img-section > .date {
+    font-size: 30px;
+    text-align: start !important;
+  }
+  .blog-section .description-group { padding: 0 !important; }
+  .events-timeline .blog-section .description-section {
+    border-left: 1px dashed #000;
+    padding: 15px 25px;
+    margin-left: 25px;
+    position: relative;
+    text-align: start !important;
+  }
+  .events-timeline .blog-section .description-section::before {
+    content: "";
+    position: absolute;
+    left: -10px;
+    top: 20px;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background-color: #1f1f1f;
+    outline: #1f1f1f solid 1px;
+    outline-offset: 3px;
+  }
+  .events-timeline .blog-section .description-section > .heading {
+    font-size: 23px;
+    line-height: 28px;
+    text-align: start !important;
+  }
+  .events-timeline .blog-section .gk-tag-box { margin-left: 0; }
+}
+
+/* ==========================================================================
+   Utilities
+   ========================================================================== */
+
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: var(--color-secondary); }
+::-webkit-scrollbar-thumb { background: #c1c1c1; }
+::-webkit-scrollbar-thumb:hover { background: var(--color-primary); }
+
+.img-zoom-container { overflow: hidden; }
+.img-zoom-container img { transition: transform 0.6s ease; }
+.img-zoom-container:hover img { transform: scale(1.06); }
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.animate-fade-up { animation: fadeUp 0.6s ease both; }
+
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+.animate-fade-in { animation: fadeIn 0.5s ease both; }
+
+@keyframes lightboxFadeIn {
+  from { opacity: 0; transform: scale(0.97); }
+  to { opacity: 1; transform: scale(1); }
+}
+.lightbox-animate { animation: lightboxFadeIn 0.35s ease forwards; }
+
+.animate-stagger-1 { animation: fadeUp 0.6s ease 0.1s both; }
+.animate-stagger-2 { animation: fadeUp 0.6s ease 0.2s both; }
+.animate-stagger-3 { animation: fadeUp 0.6s ease 0.3s both; }
+.animate-stagger-4 { animation: fadeUp 0.6s ease 0.4s both; }
+.animate-stagger-5 { animation: fadeUp 0.6s ease 0.5s both; }
+.animate-stagger-6 { animation: fadeUp 0.6s ease 0.6s both; }
